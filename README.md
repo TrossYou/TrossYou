@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img src="./assets/hero-light.svg" alt="유승주 (TrossYou) · 기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는 프론트엔드 개발자 · 진행 단계 칸 14 → 0 · 이력서 창 4.41 → 2.33초 · PinLog 페이지 진입 후 서체 요청 시점 913 → 149ms" width="100%">
+  <img src="./assets/hero-light.svg" alt="유승주 (TrossYou) · 기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는 프론트엔드 개발자 · PinLog 페이지 진입 후 서체 요청 시점 913 → 149ms" width="100%">
 </picture>
 
 <p align="center">
@@ -22,7 +22,6 @@
 <b>글로케어</b> <sub>2026.10–11 · 6인(관리자 화면 3) · SSAFY 기업 연계 · 운영 중 · AI 팀 운영</sub><br>
 외국인 요양보호사의 교육부터 취업까지 돕는 서비스<br><br>
 교육생이 학습하는 웹과 직원이 교육생을 챙기는 관리자 화면을 6명이 6주 동안 만들었습니다. 저는 디자인 시안 · 관리자 화면 기능 단위 풀스택(교육생 · 직원 권한 · 문자 발송, 화면부터 서버 액션까지) · 개발 서버와 CI · 서비스 소개 영상을 맡았습니다.<br><br>
-직원이 직접 켜던 진행 단계 칸 <b>14 → 0</b> · 이력서 창이 그려지는 시간 <b>4.41 → 2.33초</b><br><br>
 <a href="https://glocare.co.kr"><img src="https://img.shields.io/badge/Live-2A7D62?style=for-the-badge" alt="Live"></a> <a href="https://glocare-admin-demo.vercel.app/"><img src="https://img.shields.io/badge/Demo-2A7D62?style=for-the-badge" alt="Demo"></a> <a href="https://github.com/TrossYou/portfolio/blob/main/case-studies/glocare.md"><img src="https://img.shields.io/badge/Case_Study-2A7D62?style=for-the-badge" alt="Case Study"></a><br>
 <sub>Live는 운영 중인 교육생 웹, Demo는 가짜 데이터로 띄운 관리자 화면입니다(demo@demo.com / demo1234).</sub>
 </td>
