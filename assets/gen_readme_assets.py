@@ -2,9 +2,8 @@
 """프로필 README 의 SVG 를 디자인 시스템 토큰으로 생성한다.
 hero, skills 두 가지, 각각 라이트, 다크.
 
-- hero: 이름, 첫 화면 문구, 해결한 문제 숫자 세 개. 문구는 사이트 site.ts 의 person.title,
-  숫자는 projects.ts 의 glocare-stage, glocare-resume, PinLog 서체 요청 시점과 같은 값을 여기 직접 적는다.
-  사이트 값이 바뀌면 TITLE, HERO_STATS 를 같이 고친다(장표 2쪽과 같은 셋).
+- hero: 이름과 첫 화면 문구. 문구는 사이트 site.ts 의 person.title 과 같게 여기 직접 적는다.
+  HERO_STATS 가 비어 있으면 숫자 타일을 그리지 않는다(2026.12.14 숫자를 빼고 표어만 둠).
 - 색은 portfolio/design-system/tokens.json(토큰 v2)을 읽는다.
 - skills: portfolio/data/skills.json 의 rated(점, can), scale, used 를 읽는다.
 
@@ -27,12 +26,8 @@ MONO = "Outfit, Apple SD Gothic Neo, Segoe UI, sans-serif"  # 숫자용. GitHub 
 # 2026.11.27 SSAFY 최종 장표의 캐치프레이즈로 바꿈(옛 문구 「시키시면 합니다. / AI 팀과 함께요.」)
 TITLE = ("처음 온 사람도 원하는 것을 바로 찾는 화면을 만드는", "프론트엔드 개발자")
 
-# 해결한 문제 셋. (프로젝트, 이전 값, 값, 분모, 단위, 설명)
-HERO_STATS = [
-    ("글로케어", "1.16", "0.68", "", "초", "교육생 목록이 그려지는 시각(LCP). 메뉴별 로딩을 재고 느린 곳부터 고침"),
-    ("글로케어", "4.41", "2.33", "", "초", "이력서 창이 그려지는 시간. 화면 밀림(CLS)도 0.55 → 0"),
-    ("PinLog", "913", "149", "", "ms", "페이지 진입 후 검색 결과의 손글씨 서체를 요청하는 시점"),
-]
+# 숫자 타일. (프로젝트, 이전 값, 값, 분모, 단위, 설명). 비워 두면 그리지 않는다
+HERO_STATS = []
 
 
 def esc(s):
@@ -73,7 +68,7 @@ def svg(h, body, label):
 
 # ------------------------------------------------------------------ hero
 def hero(c):
-    """위에 이름과 한 줄 소개, 아래에 숫자 타일 셋. 좌우에 PAD 만큼 여백을 둬 README 본문 가장자리에 붙지 않게 한다"""
+    """위에 이름과 한 줄 소개, 아래에 숫자 타일. 좌우에 PAD 만큼 여백을 둬 README 본문 가장자리에 붙지 않게 한다"""
     PAD = 24
     b = []
     b.append(f'<rect x="{PAD}" y="18" width="20" height="2" fill="{c["accent"]}"/>')
@@ -85,8 +80,11 @@ def hero(c):
     b.append(f'<rect x="{PAD}" y="128" width="{tw0:.1f}" height="12" fill="{c["strong"]}"/>')
     b.append(text(PAD, 142, TITLE[1], 28, c["ink"], 800))
 
+    if not HERO_STATS:
+        return svg(160, b, f"유승주 (TrossYou), {' '.join(TITLE)}")
+
     GAP = 14
-    tw = (W - PAD * 2 - GAP * 2) / 3
+    tw = (W - PAD * 2 - GAP * (len(HERO_STATS) - 1)) / len(HERO_STATS)
     ty = 168
     inner = tw - 40
     labels = [wrap(s[5], 12.5, inner) for s in HERO_STATS]
