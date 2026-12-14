@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """프로필 README 의 SVG 를 디자인 시스템 토큰으로 생성한다.
-hero · skills 두 가지, 각각 라이트·다크.
+hero, skills 두 가지, 각각 라이트, 다크.
 
-- hero: 이름 · 첫 화면 문구 · 해결한 문제 숫자 세 개. 문구는 사이트 site.ts 의 person.title,
-  숫자는 projects.ts 의 glocare-stage · glocare-resume · PinLog 서체 요청 시점과 같은 값을 여기 직접 적는다.
-  사이트 값이 바뀌면 TITLE · HERO_STATS 를 같이 고친다(장표 2쪽과 같은 셋).
+- hero: 이름, 첫 화면 문구, 해결한 문제 숫자 세 개. 문구는 사이트 site.ts 의 person.title,
+  숫자는 projects.ts 의 glocare-stage, glocare-resume, PinLog 서체 요청 시점과 같은 값을 여기 직접 적는다.
+  사이트 값이 바뀌면 TITLE, HERO_STATS 를 같이 고친다(장표 2쪽과 같은 셋).
 - 색은 portfolio/design-system/tokens.json(토큰 v2)을 읽는다.
-- skills: portfolio/data/skills.json 의 rated(점 · can) · scale · used 를 읽는다.
+- skills: portfolio/data/skills.json 의 rated(점, can), scale, used 를 읽는다.
 
-about · timeline · how 그림은 README 에서 빠져 더 만들지 않는다(옛 SVG 파일은 남아 있음).
+about, timeline, how 그림은 README 에서 빠져 더 만들지 않는다(옛 SVG 파일은 남아 있음).
 GitHub 는 웹폰트를 못 쓰므로 시스템 산세리프로 그린다. 글자 폭은 어림잡아 여유를 둔다."""
 import io, json, os
 
@@ -29,7 +29,7 @@ TITLE = ("기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는", "�
 
 # 해결한 문제 셋. (프로젝트, 이전 값, 값, 분모, 단위, 설명)
 HERO_STATS = [
-    ("글로케어", "14", "0", "", "칸", "직원이 직접 켜던 진행 단계 칸. 결제 · 배정 기록이 쌓이면 스스로 바뀜"),
+    ("글로케어", "1.16", "0.68", "", "초", "교육생 목록이 그려지는 시각(LCP). 메뉴별 로딩을 재고 느린 곳부터 고침"),
     ("글로케어", "4.41", "2.33", "", "초", "이력서 창이 그려지는 시간. 화면 밀림(CLS)도 0.55 → 0"),
     ("PinLog", "913", "149", "", "ms", "페이지 진입 후 검색 결과의 손글씨 서체를 요청하는 시점"),
 ]
@@ -46,7 +46,7 @@ def text(x, y, s, size, fill, weight=400, family=SANS, anchor="start", spacing=N
 
 def width_of(s, size, mono=False):
     # 한글 1.0em, 공백 0.33em, 그 외 0.6em 어림. README의 SVG는 보는 사람 PC의 글꼴로 그려진다.
-    # Windows 맑은 고딕은 한글 · 영문 모두 Noto Sans KR보다 넓어, 0.9 · 0.52로 어림하면 오른쪽 끝이 잘렸다(2026-11-26)
+    # Windows 맑은 고딕은 한글, 영문 모두 Noto Sans KR보다 넓어, 0.9, 0.52로 어림하면 오른쪽 끝이 잘렸다(2026-11-26)
     if mono:
         return len(s) * size * 0.56
     return sum(size * (1.0 if ord(ch) > 0x2E80 else 0.33 if ch == " " else 0.6) for ch in s)
@@ -77,7 +77,7 @@ def hero(c):
     PAD = 24
     b = []
     b.append(f'<rect x="{PAD}" y="18" width="20" height="2" fill="{c["accent"]}"/>')
-    b.append(text(PAD + 30, 23, "SSAFY 15기 · 포트폴리오", 13, c["atext"], 700))
+    b.append(text(PAD + 30, 23, "SSAFY 15기, 포트폴리오", 13, c["atext"], 700))
     b.append(text(PAD, 64, "유승주", 30, c["ink"], 800))
     b.append(text(PAD + 96, 64, "(TrossYou)", 16, c["muted"], 400))
     b.append(text(PAD, 108, TITLE[0], 28, c["ink"], 800))
@@ -110,8 +110,8 @@ def hero(c):
             b.append(text(vx, vy, unit, 15, c["muted"], 400, MONO if unit.isascii() else SANS))
         for k, line in enumerate(labels[i]):
             b.append(text(x + 20, ty + 90 + 18 * k, line, 12.5, c["soft"]))
-    stats = " · ".join(f'{s[5]} {(s[1] + " → ") if s[1] else ""}{s[2]}{s[3]}{s[4]}' for s in HERO_STATS)
-    return svg(ty + th + 4, b, f"유승주 (TrossYou) · {' '.join(TITLE)} · {stats}")
+    stats = ", ".join(f'{s[5]} {(s[1] + " → ") if s[1] else ""}{s[2]}{s[3]}{s[4]}' for s in HERO_STATS)
+    return svg(ty + th + 4, b, f"유승주 (TrossYou), {' '.join(TITLE)}, {stats}")
 
 
 # ------------------------------------------------------------------ skills
@@ -129,7 +129,7 @@ def dots(c, x, cy, level):
 
 
 def sk(c):
-    """한 줄에 이름 · 점 · 할 수 있는 것. 묶음 머리는 한 줄 전체. 아래에 점 기준과 써 본 것"""
+    """한 줄에 이름, 점, 할 수 있는 것. 묶음 머리는 한 줄 전체. 아래에 점 기준과 써 본 것"""
     groups = []
     for s in skills["rated"]:
         if not groups or groups[-1][0] != s["group"]:
@@ -154,7 +154,7 @@ def sk(c):
             y += h
             rows.append(f'<rect x="0" y="{y - 1:.0f}" width="{W}" height="1" fill="{c["line"]}"/>')
     y += 28
-    # 범례: 4점 · 3점 견본 + 기준 문장
+    # 범례: 4점, 3점 견본 + 기준 문장
     rows += dots(c, 0, y - 4, 4)
     rows.append(text(72, y, "4점", 12, c["muted"]))
     rows += dots(c, 110, y - 4, 3)
@@ -163,10 +163,10 @@ def sk(c):
         y += 20
         rows.append(text(0, y, line, 12, c["muted"]))
     y += 8
-    for line in wrap("써 본 것: " + " · ".join(skills["used"]), 12, W):
+    for line in wrap("써 본 것: " + ", ".join(skills["used"]), 12, W):
         y += 20
         rows.append(text(0, y, line, 12, c["muted"]))
-    label = "할 수 있는 것. " + " · ".join(f'{s["name"]} {s["level"]}점: {s["can"]}' for s in skills["rated"]) + " " + skills["scale"] + " 써 본 것: " + ", ".join(skills["used"])
+    label = "할 수 있는 것. " + ", ".join(f'{s["name"]} {s["level"]}점: {s["can"]}' for s in skills["rated"]) + " " + skills["scale"] + " 써 본 것: " + ", ".join(skills["used"])
     return svg(y + 12, rows, label)
 
 
