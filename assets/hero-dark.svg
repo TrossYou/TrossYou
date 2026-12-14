@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 314" width="820" height="314" role="img" aria-label="유승주 (TrossYou), 기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는 프론트엔드 개발자, 교육생 목록이 그려지는 시각(LCP). 메뉴별 로딩을 재고 느린 곳부터 고침 1.16 → 0.68초, 이력서 창이 그려지는 시간. 화면 밀림(CLS)도 0.55 → 0 4.41 → 2.33초, 페이지 진입 후 검색 결과의 손글씨 서체를 요청하는 시점 913 → 149ms">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 314" width="820" height="314" role="img" aria-label="유승주 (TrossYou), 처음 온 사람도 원하는 것을 바로 찾는 화면을 만드는 프론트엔드 개발자, 교육생 목록이 그려지는 시각(LCP). 메뉴별 로딩을 재고 느린 곳부터 고침 1.16 → 0.68초, 이력서 창이 그려지는 시간. 화면 밀림(CLS)도 0.55 → 0 4.41 → 2.33초, 페이지 진입 후 검색 결과의 손글씨 서체를 요청하는 시점 913 → 149ms">
 <rect x="24" y="18" width="20" height="2" fill="#2a7d62"/>
 <text x="54.0" y="23.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#7fd0b3" text-anchor="start">SSAFY 15기, 포트폴리오</text>
 <text x="24.0" y="64.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="30" font-weight="800" fill="#e8ecea" text-anchor="start">유승주</text>
 <text x="120.0" y="64.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="16" font-weight="400" fill="#9ea6a2" text-anchor="start">(TrossYou)</text>
-<text x="24.0" y="108.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#e8ecea" text-anchor="start">기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는</text>
+<text x="24.0" y="108.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#e8ecea" text-anchor="start">처음 온 사람도 원하는 것을 바로 찾는 화면을 만드는</text>
 <rect x="24" y="128" width="209.9" height="12" fill="#24473b"/>
 <text x="24.0" y="142.0" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#e8ecea" text-anchor="start">프론트엔드 개발자</text>
 <rect x="24.0" y="168" width="248.0" height="142" rx="14" fill="#1a1f22" stroke="#2a3033"/>

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <img src="./assets/hero-light.svg" alt="유승주 (TrossYou), 기준을 먼저 정하고, 바뀐 것은 숫자로 확인하는 프론트엔드 개발자, 교육생 목록 1.16 → 0.68초, 이력서 창 4.41 → 2.33초, PinLog 페이지 진입 후 서체 요청 시점 913 → 149ms" width="100%">
+  <img src="./assets/hero-light.svg" alt="유승주 (TrossYou), 처음 온 사람도 원하는 것을 바로 찾는 화면을 만드는 프론트엔드 개발자, 교육생 목록 1.16 → 0.68초, 이력서 창 4.41 → 2.33초, PinLog 페이지 진입 후 서체 요청 시점 913 → 149ms" width="100%">
 </picture>
 
 <p align="center">
